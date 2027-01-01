@@ -8,6 +8,11 @@ export function Metric({name, package: pkg}) {
   if (!values[name]) throw new Error(`Unknown metric: ${name}`);
   return values[name]();
 }
+export function Release({repo}) {
+  const p = products.find(p => p.repo === repo);
+  if (!p) throw new Error(`No release data: ${repo}`);
+  return p.tag.replace(/^v/, '');
+}
 export function Products() {
   return <>{[['applications','Applications'],['mcp-servers','MCP Servers'],['libraries','Libraries'],['tools','Tools']].map(([section,title]) => <React.Fragment key={section}><h2 id={section}>{title}</h2><table><thead><tr><th>Product</th><th>What it is</th><th>Version</th></tr></thead><tbody>{products.filter(p => p.sections.includes(section)).sort((a,b) => a.repo.localeCompare(b.repo)).map(p => <tr key={p.repo} id={p.section === section ? p.repo : `${section}-${p.repo}`}><td><a href={`/${p.section}/${p.repo}/`}>{p.repo}</a></td><td>{p.description}</td><td><a href={`https://github.com/qso-graph/${p.repo}/releases/tag/${encodeURIComponent(p.tag)}`}>{p.tag}</a></td></tr>)}</tbody></table></React.Fragment>)}</>;
 }
