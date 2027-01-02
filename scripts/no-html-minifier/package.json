@@ -1,0 +1,8 @@
+{
+  "name": "html-minifier-terser",
+  "version": "0.0.0",
+  "description": "Stands in for html-minifier-terser, which Docusaurus loads at build time: pages are published as built",
+  "license": "GPL-3.0-or-later",
+  "private": true,
+  "main": "index.js"
+}
