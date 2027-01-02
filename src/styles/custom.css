@@ -2,3 +2,21 @@
 [data-theme='dark'] { --ifm-color-primary: #69c6d2; --ifm-color-primary-dark: #4ebbc9; --ifm-color-primary-darker: #40b6c4; --ifm-color-primary-darkest: #3196a3; --ifm-color-primary-light: #84d1db; --ifm-color-primary-lighter: #92d6df; --ifm-color-primary-lightest: #bae7ec; }
 .markdown { line-height: 1.7; }
 .markdown img { max-width: 100%; }
+
+/* Docs pages: the same type and calm surfaces as the home page. */
+.markdown h1 { font-size: 2.2rem; letter-spacing: -0.02em; }
+.markdown h2 { font-size: 1.55rem; letter-spacing: -0.01em; margin-top: 2.5rem; }
+.markdown h3 { font-size: 1.2rem; margin-top: 2rem; }
+.markdown table { display: table; width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.markdown th, .markdown td { border: 0; border-bottom: 1px solid var(--ifm-color-emphasis-200); padding: 0.6rem 0.9rem 0.6rem 0; text-align: left; vertical-align: top; }
+.markdown thead tr { border-bottom: 1px solid var(--ifm-color-emphasis-400); }
+.markdown tr, .markdown tr:nth-child(2n) { background: none; }
+.markdown table.servers { table-layout: fixed; }
+table.servers th:nth-child(1) { width: 27%; }
+table.servers th:nth-child(2) { width: 33%; }
+table.servers th:nth-child(4) { width: 4rem; }
+.release-line { margin-bottom: 1.5rem; font-size: 0.9rem; color: var(--ifm-color-emphasis-700); }
+.theme-code-block { border: 1px solid var(--ifm-color-emphasis-200); box-shadow: none; }
+.menu { font-size: 0.95rem; }
+.breadcrumbs__item--active .breadcrumbs__link { background: none; }
+@media (max-width: 996px) { .markdown table { display: block; overflow-x: auto; } .markdown table.servers { display: table; } }

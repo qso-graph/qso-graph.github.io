@@ -2,94 +2,50 @@
 title: "MCP Servers"
 ---
 
-import {Metric, Products} from "@site/src/components/SiteData";
+import {Metric, Servers} from "@site/src/components/SiteData";
 
-QSO Graph provides <Metric name="server_count" /> MCP servers (<Metric name="tool_total" /> tools), plus the qso-graph-auth credential foundation and the qsp-client relay, covering amateur radio logging, confirmations, propagation services, and local LLM integration. Start with [Getting Started](/getting-started/).
+QSO Graph has <Metric name="server_count" /> MCP servers with <Metric name="tool_total" /> tools. Each one connects an AI assistant to a ham radio service, program or list, so you can ask about it in plain language. Start with [Getting Started](/getting-started/).
 
 ## How it works
 
-The servers are [MCP servers](https://modelcontextprotocol.io/): they run locally on your machine and expose ham radio services as tools that AI assistants can call. Your credentials stay in your OS keyring and never leave your machine.
+An [MCP server](https://modelcontextprotocol.io/) is a small program that runs on your computer. Your assistant calls it when a question needs it:
 
-```
-You: "Do I have any new LoTW confirmations this week?"
-  │
-  ▼
-AI Assistant (Claude, ChatGPT, Cursor, etc.)
-  │
-  ▼ calls lotw_confirmations(persona="ki7mt", since="2026-03-01")
-  │
-lotw-mcp (local process)
-  │
-  ▼ HTTPS request to lotw.arrl.org (credentials from OS keyring)
-  │
-LoTW API
-  │
-  ▼ ADIF response
-  │
-You: "You have 3 new confirmations: JA1ABC on 20m FT8, ..."
-```
+1. You ask: "Do I have any new LoTW confirmations this week?"
+2. Your assistant calls `lotw-mcp` on your computer.
+3. `lotw-mcp` signs in to LoTW over HTTPS, with the login kept in your OS keyring.
+4. Your assistant reads the result and answers you.
 
----
+Your password goes only to the service it belongs to, never to the assistant.
 
-## Fleet Summary
+## The servers
 
-### Foundation
+### Logbooks and callsigns
 
-| Package | Tools | Service | Auth Pattern |
-|---------|:-----:|---------|-------------|
-| [qso-graph-auth](/libraries/qso-graph-auth/) | — | OS keyring credentials | None (local) |
-| [adif-mcp](/mcp-servers/adif-mcp/) | <Metric name="tools" package="adif-mcp" /> | ADIF 3.1.8 spec | None (local) |
+<Servers group="Logbooks and callsigns" />
 
-### Logbook Services
+### On the air
 
-| Package | Tools | Service | Auth Pattern |
-|---------|:-----:|---------|-------------|
-| [eqsl-mcp](/mcp-servers/eqsl-mcp/) | <Metric name="tools" package="eqsl-mcp" /> | eQSL.cc | Persona (session) |
-| [qrz-mcp](/mcp-servers/qrz-mcp/) | <Metric name="tools" package="qrz-mcp" /> | QRZ.com | Persona (XML) + API key (Logbook) |
-| [lotw-mcp](/mcp-servers/lotw-mcp/) | <Metric name="tools" package="lotw-mcp" /> | LoTW (ARRL) | Persona (HTTPS) |
-| [hamqth-mcp](/mcp-servers/hamqth-mcp/) | <Metric name="tools" package="hamqth-mcp" /> | HamQTH.com | Persona (XML session) |
+<Servers group="On the air" />
 
-### Public Services
+### Propagation and space
 
-| Package | Tools | Service | Auth Pattern |
-|---------|:-----:|---------|-------------|
-| [pota-mcp](/mcp-servers/pota-mcp/) | <Metric name="tools" package="pota-mcp" /> | Parks on the Air | None (public) |
-| [sota-mcp](/mcp-servers/sota-mcp/) | <Metric name="tools" package="sota-mcp" /> | Summits on the Air | None (public) |
-| [iota-mcp](/mcp-servers/iota-mcp/) | <Metric name="tools" package="iota-mcp" /> | Islands on the Air | None (public) |
-| [solar-mcp](/mcp-servers/solar-mcp/) | <Metric name="tools" package="solar-mcp" /> | NOAA SWPC | None (public) |
-| [wspr-mcp](/mcp-servers/wspr-mcp/) | <Metric name="tools" package="wspr-mcp" /> | wspr.live (ClickHouse) | None (public) |
-| [omiss-mcp](/mcp-servers/omiss-mcp/) | <Metric name="tools" package="omiss-mcp" /> | OMISS (omiss.net) | None (public) |
+<Servers group="Propagation and space" />
 
-### Propagation Analytics
+### Your station’s programs
 
-| Package | Tools | Service | Auth Pattern |
-|---------|:-----:|---------|-------------|
-| [ionis-mcp](https://github.com/qso-graph/ionis-mcp) | <Metric name="tools" package="ionis-mcp" /> | IONIS-AI signature datasets | None (local) |
+<Servers group="Your station’s programs" />
 
-### Reference Data
+### Reference data
 
-The lists ADIF's fields point to but ADIF doesn't define, each as its owner publishes it and credited to that owner. The facts ship with the package; the owner's document doesn't.
+Lists that ADIF's fields point to, each as its owner publishes it and credited to that owner.
 
-| Package | Tools | Owner's list | Auth Pattern |
-|---------|:-----:|---------|-------------|
-| [cq-zones-mcp](/mcp-servers/cq-zones-mcp/) | <Metric name="tools" package="cq-zones-mcp" /> | CQ zones: CQ's WAZ Zone Definitions | None (local) |
-| [itu-zones-mcp](/mcp-servers/itu-zones-mcp/) | <Metric name="tools" package="itu-zones-mcp" /> | ITU zones: the IARU's HF Managers Handbook, ch. 9.8 | None (local) |
-| [darc-dok-mcp](/mcp-servers/darc-dok-mcp/) | <Metric name="tools" package="darc-dok-mcp" /> | DARC's DOKs and special DOKs | None (local) |
+<Servers group="Reference data" />
 
-### Radio Logging
+<Servers group="More servers" />
 
-| Package | Tools | Service | Auth Pattern |
-|---------|:-----:|---------|-------------|
-| [n1mm-mcp](/mcp-servers/n1mm-mcp/) | <Metric name="tools" package="n1mm-mcp" /> | N1MM Logger+ (UDP broadcast) | None (local) |
-| [netlogger-mcp](/mcp-servers/netlogger-mcp/) | <Metric name="tools" package="netlogger-mcp" /> | NetLogger | Callsign (public API) |
+### What they share
 
-### Infrastructure
-
-| Package | Purpose | Auth Pattern |
-|---------|---------|-------------|
-| [qsp-client](/tools/qsp-client/) | QSP — relay MCP tools to any local LLM endpoint | None (local) |
-
----
+[QSO Graph Auth](/libraries/qso-graph-auth/) keeps your logins in the OS keyring for the servers that need one. [QSP client](/tools/qsp-client/) gives the same tools to an AI model running on your own computer.
 
 ## Authentication Patterns
 
