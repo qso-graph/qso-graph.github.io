@@ -16,5 +16,5 @@ export default function ContentWrapper(props) {
  const p = products.find(p => metadata.id.startsWith(`${p.section}/${p.repo}/`));
  const file = p && metadata.source.split(`/${p.section}/${p.repo}/`)[1];
  const source = p && p.sources[file];
- return <>{source && <div className="alert alert--secondary margin-bottom--lg">Documentation for <strong>{p.repo} {p.tag}</strong>. <a href={`https://github.com/qso-graph/${p.repo}/blob/${p.tag}/${source}`}>Source at {p.tag}</a>.</div>}<Content {...props}/>{source === 'README.md' && p.section === 'mcp-servers' && <div className="markdown"><ToolReference product={p}/></div>}</>;
+ return <>{source && <p className="release-line">Version {p.tag.replace(/^v/, '')} · <a href={`https://github.com/qso-graph/${p.repo}/blob/${p.tag}/${source}`}>Source</a> · <a href={`https://github.com/qso-graph/${p.repo}/releases/tag/${encodeURIComponent(p.tag)}`}>Release notes</a></p>}<Content {...props}/>{source === 'README.md' && p.section === 'mcp-servers' && <div className="markdown"><ToolReference product={p}/></div>}</>;
 }
