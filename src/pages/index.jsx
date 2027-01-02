@@ -33,7 +33,7 @@ export default function Home() {
               </div>
               <p className={styles.meta}>Version <Release repo="qso-graph-desktop" /> for Windows, macOS and Linux. No account needed.</p>
             </div>
-            <img className={styles.shot} src="/assets/desktop-home.png" width="1100" height="740" alt="QSO Graph Desktop’s home page, showing the active callsign and location" />
+            <img className={styles.shot} src="/assets/desktop-home.png" width="1100" height="685" alt="QSO Graph Desktop’s home page, showing the active callsign and location" />
           </div>
         </section>
 
